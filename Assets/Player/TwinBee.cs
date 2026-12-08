@@ -2,12 +2,18 @@ using System;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class TwinBee : MonoBehaviour
 {
     [Header("Shot")]
     [SerializeField] GameObject shotPrefab;
     [SerializeField] Transform shotPosition;
+
+    [Header("Lifes")]
+    [SerializeField] int totalLifes =3;
+    private int actualLifes;
+    [SerializeField] GameObject[] lifes;
 
     [Header("InputActions")]
     [SerializeField] InputActionReference move;
@@ -36,7 +42,7 @@ public class TwinBee : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        actualLifes = totalLifes;
     }
 
     // Update is called once per frame
@@ -79,4 +85,35 @@ public class TwinBee : MonoBehaviour
     {
         mustShot = true;
     }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if(other.CompareTag("Enemy"))
+        {
+            LoseLife();
+        }
+    }
+    private void LoseLife()
+    {
+        actualLifes --;
+        if(actualLifes>=0)
+        {
+            lifes[actualLifes].SetActive(false);
+        }
+        if(actualLifes<=0)
+        {
+            GameOver();
+        }
+    }
+
+    private void GameOver()
+    {
+        Debug.Log("GameOver");
+    }
+
+    //public void RestartGame()
+    //{
+    //    Time.timeScale = 1f;
+    //    SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    //}
 }
