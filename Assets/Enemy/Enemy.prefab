@@ -207,5 +207,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fc54bedf86b135499b0f69dd5942782, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  speed: -3
+  speed: -2
   lifeTime: 10
+  shotPrefab: {fileID: 5674201546645635008, guid: 25673b4053cea0047a6b24e1213b36e9, type: 3}

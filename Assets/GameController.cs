@@ -1,3 +1,4 @@
+using TMPro;
 using Unity.Tutorials.Editor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -7,6 +8,7 @@ public class GameController : MonoBehaviour
     [Header("Controllers")]
     [SerializeField] TwinBee player;
     [SerializeField] EnemyInstantiator enemyInstantiator;
+    //private Enemy[] enemy;
 
     [Header("Menu")]
     [SerializeField] GameObject gameOverMenu;
@@ -15,7 +17,9 @@ public class GameController : MonoBehaviour
     [SerializeField] GameObject lifes;
     private int actualLifes;
     [SerializeField] int totalLifes=3;
-
+    [SerializeField] TextMeshProUGUI progressText;
+    private int progress;
+     
     public bool stopGame=true;
 
     void Start()
@@ -25,6 +29,8 @@ public class GameController : MonoBehaviour
     public void StartGame()
     {
         actualLifes = totalLifes;
+        progress = 0;
+        progressText.text =progress.ToString();
         //Poner todos los corazones visibles
         for (int i = 0; i < lifes.transform.childCount; i++)
         {
@@ -32,6 +38,15 @@ public class GameController : MonoBehaviour
         }
 
         Time.timeScale = 1f;
+
+        Enemy[] enemy = FindObjectsByType<Enemy>();
+        if (enemy != null)
+        {
+            for(int i=0; i<enemy.Length;i++)
+            {
+                Destroy(enemy[i], 0);
+            }
+        }
 
         gameOverMenu.SetActive(false);
         stopGame = false;
@@ -63,5 +78,10 @@ public class GameController : MonoBehaviour
         stopGame = true;
 
         Time.timeScale = 0f; // Detiene el tiempo del juego
+    }
+
+    public void IncreaseProgress() {
+        progress++;
+        progressText.text = progress.ToString();
     }
 }
