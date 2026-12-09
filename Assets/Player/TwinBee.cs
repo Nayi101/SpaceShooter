@@ -10,16 +10,14 @@ public class TwinBee : MonoBehaviour
     [SerializeField] GameObject shotPrefab;
     [SerializeField] Transform shotPosition;
 
-    [Header("Lifes")]
-    [SerializeField] int totalLifes =3;
-    private int actualLifes;
-    [SerializeField] GameObject[] lifes;
-
     [Header("InputActions")]
     [SerializeField] InputActionReference move;
     [Space()]
     [SerializeField] InputActionReference shot;
     [SerializeField] InputActionReference bomb;
+
+    [Header("Others")]
+    [SerializeField] GameController gameController;
 
     private void Awake()
     {
@@ -42,13 +40,13 @@ public class TwinBee : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        actualLifes = totalLifes;
+
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(mustShot)
+        if(mustShot && !gameController.stopGame)
         {
             mustShot = false;
             Instantiate(shotPrefab, shotPosition.position, Quaternion.identity); //quaternion controla la rotacion
@@ -90,30 +88,7 @@ public class TwinBee : MonoBehaviour
     {
         if(other.CompareTag("Enemy"))
         {
-            LoseLife();
+            gameController.LoseLife();
         }
     }
-    private void LoseLife()
-    {
-        actualLifes --;
-        if(actualLifes>=0)
-        {
-            lifes[actualLifes].SetActive(false);
-        }
-        if(actualLifes<=0)
-        {
-            GameOver();
-        }
-    }
-
-    private void GameOver()
-    {
-        Debug.Log("GameOver");
-    }
-
-    //public void RestartGame()
-    //{
-    //    Time.timeScale = 1f;
-    //    SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-    //}
 }
