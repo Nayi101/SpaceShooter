@@ -192,8 +192,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 0.5, y: 1}
+  m_Offset: {x: -0.0026397705, y: 0.013199091}
+  m_Size: {x: 1.0649173, y: 1.1108718}
   m_Direction: 0
 --- !u!114 &5233481590319597248
 MonoBehaviour:
@@ -209,5 +209,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   speed: -2
   lifeTime: 10
+  zigzagSpeed: 2
+  zigzagDistance: 3
   shotPrefab: {fileID: 5674201546645635008, guid: 25673b4053cea0047a6b24e1213b36e9, type: 3}
   gameController: {fileID: 0}

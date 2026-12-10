@@ -6,6 +6,10 @@ public class Enemy : MonoBehaviour
 {
     [SerializeField] private float speed = -10f;
     [SerializeField] private float lifeTime = 10f;
+    [SerializeField] private float zigzagSpeed = 2f;
+    [SerializeField] private float zigzagDistance = 5f;
+    private float elapsedTime;
+    private float initialX;
 
     [SerializeField] GameObject shotPrefab;
     private bool startShooting;
@@ -18,13 +22,15 @@ public class Enemy : MonoBehaviour
         Destroy(gameObject, lifeTime);
 
         gameController = FindAnyObjectByType<GameController>();
+
+        initialX = transform.position.x;
     }
 
     IEnumerator InstantiateCoroutine()
     {
         while (true)
         {
-            yield return new WaitForSeconds(1.5f);
+            yield return new WaitForSeconds(1f);
 
             mustShot = true;
         }
@@ -33,8 +39,12 @@ public class Enemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        transform.position += Vector3.up * Time.deltaTime * speed;
-        
+        //transform.position += Vector3.up * Time.deltaTime * speed;
+        elapsedTime += Time.deltaTime;
+        float x = initialX + Mathf.Sin(elapsedTime * zigzagSpeed) * zigzagDistance;
+        float y = transform.position.y + Time.deltaTime * speed;
+        transform.position = new Vector3(x, y, transform.position.z);
+
         if (mustShot)
         {
             mustShot = false;
