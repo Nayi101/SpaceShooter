@@ -8,18 +8,19 @@ public class GameController : MonoBehaviour
     [Header("Controllers")]
     [SerializeField] TwinBee player;
     [SerializeField] EnemyInstantiator enemyInstantiator;
-    //private Enemy[] enemy;
 
     [Header("Menu")]
     [SerializeField] GameObject gameOverMenu;
+    [SerializeField] GameObject playerScore;
 
-
+    [Header("Lifes and progress")]
     [SerializeField] GameObject lifes;
     private int actualLifes;
     [SerializeField] int totalLifes=3;
     [SerializeField] TextMeshProUGUI progressText;
     private int progress;
-     
+
+    [Space]
     public bool stopGame=true;
 
     void Start()
@@ -44,6 +45,7 @@ public class GameController : MonoBehaviour
         {
             for(int i=0; i<enemy.Length;i++)
             {
+                enemy[i].gameObject.SetActive(false);
                 Destroy(enemy[i], 0);
             }
         }
@@ -76,6 +78,7 @@ public class GameController : MonoBehaviour
         Debug.Log("GameOver");
         gameOverMenu.SetActive(true);
         stopGame = true;
+        playerScore.GetComponent<TextMeshProUGUI>().text = progress.ToString();
 
         Time.timeScale = 0f; // Detiene el tiempo del juego
     }
