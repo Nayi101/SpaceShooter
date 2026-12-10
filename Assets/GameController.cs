@@ -33,13 +33,15 @@ public class GameController : MonoBehaviour
         progress = 0;
         progressText.text =progress.ToString();
         //Poner todos los corazones visibles
-        for (int i = 0; i < lifes.transform.childCount; i++)
+        for (int i = 0; i < lifes.transform.childCount-1; i++)
         {
             lifes.transform.GetChild(i).gameObject.SetActive(true);
         }
+        lifes.transform.GetChild(lifes.transform.childCount-1).gameObject.SetActive(false);
 
         Time.timeScale = 1f;
 
+        //destruir los enemigos visibles en pantalla (se da el caso al presionar restart desde el menu del gameover)
         Enemy[] enemy = FindObjectsByType<Enemy>();
         if (enemy != null)
         {
@@ -72,6 +74,15 @@ public class GameController : MonoBehaviour
             GameOver();
         }
     }
+    public void GainLife()
+    {
+        if (actualLifes<=totalLifes)
+        {
+            actualLifes++;
+            Debug.Log(actualLifes);
+            lifes.transform.GetChild(actualLifes-1).gameObject.SetActive(true);
+        }
+    }
 
     private void GameOver()
     {
@@ -86,5 +97,14 @@ public class GameController : MonoBehaviour
     public void IncreaseProgress() {
         progress++;
         progressText.text = progress.ToString();
+    }
+
+    public GameObject GetLifes()
+    {
+        return lifes;
+    }
+    public int GetActualLifes()
+    {
+        return actualLifes;
     }
 }

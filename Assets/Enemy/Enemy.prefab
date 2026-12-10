@@ -210,3 +210,4 @@ MonoBehaviour:
   speed: -2
   lifeTime: 10
   shotPrefab: {fileID: 5674201546645635008, guid: 25673b4053cea0047a6b24e1213b36e9, type: 3}
+  gameController: {fileID: 0}

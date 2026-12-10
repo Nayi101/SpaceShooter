@@ -8,8 +8,6 @@ public class EnemyInstantiator : MonoBehaviour
     [SerializeField] Transform topLeft;
     [SerializeField] Transform bottomRight;
 
-    [SerializeField] GameController gameController;
-
     void Start()
     {
         StartCoroutine(InstantiateCoroutine());
