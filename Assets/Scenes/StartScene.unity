@@ -251,6 +251,38 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 972891053535592297, guid: 390d7d7437302dc44a2f8536ea5d7ed2, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 972891053535592297, guid: 390d7d7437302dc44a2f8536ea5d7ed2, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 7253652341725546674, guid: 7a6d59f0ec34e254a8ea1ab64875e8af, type: 3}
+    - target: {fileID: 972891053535592297, guid: 390d7d7437302dc44a2f8536ea5d7ed2, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 972891053535592297, guid: 390d7d7437302dc44a2f8536ea5d7ed2, type: 3}
+      propertyPath: m_Color.g
+      value: 0.6396227
+      objectReference: {fileID: 0}
+    - target: {fileID: 972891053535592297, guid: 390d7d7437302dc44a2f8536ea5d7ed2, type: 3}
+      propertyPath: m_Color.r
+      value: 0.7492151
+      objectReference: {fileID: 0}
+    - target: {fileID: 3166123112447496727, guid: 390d7d7437302dc44a2f8536ea5d7ed2, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3166123112447496727, guid: 390d7d7437302dc44a2f8536ea5d7ed2, type: 3}
+      propertyPath: m_FillCenter
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3854897311371549723, guid: 390d7d7437302dc44a2f8536ea5d7ed2, type: 3}
+      propertyPath: m_CullTransparentMesh
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3984835635171742291, guid: 390d7d7437302dc44a2f8536ea5d7ed2, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 5
@@ -280,7 +312,8 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1551106190}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 6436533792542275892, guid: 390d7d7437302dc44a2f8536ea5d7ed2, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 390d7d7437302dc44a2f8536ea5d7ed2, type: 3}

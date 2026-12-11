@@ -27,8 +27,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 1, w: 0.00000102818}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 3, y: 3, z: 3}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1313197403890269310}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
@@ -81,8 +81,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 8533866494956888120, guid: 726428723b2384f4a863d249c5cb4690, type: 3}
-  m_Color: {r: 0.90943396, g: 0.43755782, b: 0.43755782, a: 1}
+  m_Sprite: {fileID: 624367300, guid: b4028891322e5cb4cbb708be53421da2, type: 3}
+  m_Color: {r: 1, g: 0.6698113, b: 0.6698113, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -192,8 +192,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.0026397705, y: 0.013199091}
-  m_Size: {x: 1.0649173, y: 1.1108718}
+  m_Offset: {x: 0, y: 0.12}
+  m_Size: {x: 1.0468476, y: 1.1131024}
   m_Direction: 0
 --- !u!114 &5233481590319597248
 MonoBehaviour:

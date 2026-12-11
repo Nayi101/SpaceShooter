@@ -66,7 +66,7 @@ public class Enemy : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         //Destroy(gameObject);
-        if (!other.CompareTag("Enemy"))
+        if (startShooting && !other.CompareTag("Enemy"))
         {
             Destroy(gameObject);
             gameController.IncreaseProgress();
