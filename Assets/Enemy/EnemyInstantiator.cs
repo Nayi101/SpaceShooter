@@ -17,7 +17,7 @@ public class EnemyInstantiator : MonoBehaviour
     {
         while(true)
         {
-            yield return new WaitForSeconds(3f);
+            yield return new WaitForSeconds(2f);
 
             float randX = Random.Range(topLeft.position.x, bottomRight.position.x);
             float randY = Random.Range(topLeft.position.y, bottomRight.position.y);

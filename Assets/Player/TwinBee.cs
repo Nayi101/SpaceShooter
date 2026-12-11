@@ -18,8 +18,6 @@ public class TwinBee : MonoBehaviour
 
     [Header("Others")]
     [SerializeField] GameController gameController;
-    //[SerializeField] AudioManager audioManager;
-
 
     private void Awake()
     {
@@ -95,7 +93,6 @@ public class TwinBee : MonoBehaviour
     {
         if(other.CompareTag("Enemy"))
         {
-            //AudioManager.Instance.PlayExplosion();
             gameController.LoseLife();
         }
     }

@@ -1,14 +1,13 @@
 using TMPro;
-using Unity.Tutorials.Editor;
+//using Unity.Tutorials.Editor;
 using UnityEngine;
-using UnityEngine.SceneManagement;
+//using UnityEngine.SceneManagement;
 
 public class GameController : MonoBehaviour
 {
     [Header("Controllers")]
     [SerializeField] TwinBee player;
     [SerializeField] EnemyInstantiator enemyInstantiator;
-    //[SerializeField] AudioManager audioManager;
 
     [Header("Menu")]
     [SerializeField] GameObject gameOverMenu;

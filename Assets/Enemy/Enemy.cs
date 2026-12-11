@@ -66,7 +66,6 @@ public class Enemy : MonoBehaviour
     //}
     private void OnTriggerEnter2D(Collider2D other)
     {
-        //Destroy(gameObject);
         if (startShooting && !other.CompareTag("Enemy"))
         {
             AudioManager.Instance.PlayExplosion();

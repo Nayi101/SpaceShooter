@@ -28,7 +28,6 @@ public class PowerUp : MonoBehaviour
         {
             ActivePowerUp();
             isActive = true;
-            Debug.Log(transform.gameObject.name.ToString());
             if(transform.gameObject.name.ToString() != "ExtraLife_PowerUp(Clone)")
             {
                 AudioManager.Instance.PlayPowerUp();
