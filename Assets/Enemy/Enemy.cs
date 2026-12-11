@@ -16,6 +16,7 @@ public class Enemy : MonoBehaviour
 
     [SerializeField] GameController gameController;
 
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {        
@@ -68,6 +69,7 @@ public class Enemy : MonoBehaviour
         //Destroy(gameObject);
         if (startShooting && !other.CompareTag("Enemy"))
         {
+            AudioManager.Instance.PlayExplosion();
             Destroy(gameObject);
             gameController.IncreaseProgress();
         }

@@ -8,6 +8,7 @@ public class GameController : MonoBehaviour
     [Header("Controllers")]
     [SerializeField] TwinBee player;
     [SerializeField] EnemyInstantiator enemyInstantiator;
+    //[SerializeField] AudioManager audioManager;
 
     [Header("Menu")]
     [SerializeField] GameObject gameOverMenu;
@@ -73,6 +74,7 @@ public class GameController : MonoBehaviour
     public void LoseLife()
     {
         actualLifes--;
+        AudioManager.Instance.PlayDamage();
         Debug.Log(actualLifes);
         if (actualLifes >= 0)
         {
@@ -88,6 +90,7 @@ public class GameController : MonoBehaviour
         if (actualLifes<=totalLifes)
         {
             actualLifes++;
+            AudioManager.Instance.PlayExtraLife();
             Debug.Log(actualLifes);
             lifes.transform.GetChild(actualLifes-1).gameObject.SetActive(true);
         }
@@ -96,6 +99,7 @@ public class GameController : MonoBehaviour
     private void GameOver()
     {
         Debug.Log("GameOver");
+        AudioManager.Instance.PlayGameOver();
         gameOverMenu.SetActive(true);
         stopGame = true;
         playerScore.GetComponent<TextMeshProUGUI>().text = progress.ToString();
