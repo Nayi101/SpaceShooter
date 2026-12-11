@@ -25,10 +25,6 @@ public class PowerUpInstantiator : MonoBehaviour
             int child = Random.Range(0, powerUpArray.Length);
             //Instantiate(powerupPrefab, instantiationPosition, Quaternion.identity);
             Instantiate(powerUpArray[child], instantiationPosition, Quaternion.identity);
-            if(powerUpArray[child].name=="ExtraLife")
-            {
-                powerUpArray[child].SetNeedsTime(false);
-            }
         }
     }
 }

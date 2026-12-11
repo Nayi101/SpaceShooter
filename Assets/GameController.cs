@@ -51,6 +51,15 @@ public class GameController : MonoBehaviour
                 Destroy(enemy[i], 0);
             }
         }
+        PowerUp[] powerup = FindObjectsByType<PowerUp>();
+        if (powerup != null)
+        {
+            for (int i = 0; i < powerup.Length; i++)
+            {
+                powerup[i].gameObject.SetActive(false);
+                Destroy(powerup[i], 0);
+            }
+        }
 
         gameOverMenu.SetActive(false);
         stopGame = false;

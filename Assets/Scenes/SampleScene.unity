@@ -2602,7 +2602,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpInstantiator
   powerUpArray:
-  - {fileID: 1858812816750579123, guid: 781f2a8311a3f3643a142a407e4ae32b, type: 3}
+  - {fileID: 4804136850725666980, guid: 790f05a437566bf4e866128a3c0c2835, type: 3}
   gameController: {fileID: 1655541953}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

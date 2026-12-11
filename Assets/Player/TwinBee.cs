@@ -83,6 +83,10 @@ public class TwinBee : MonoBehaviour
     {
         mustShot = true;
     }
+    public void SetMustShot(bool must)
+    {
+        mustShot = must;
+    }
 
     private void OnTriggerEnter2D(Collider2D other)
     {

@@ -13,11 +13,11 @@ public class ExtraLife : PowerUp
 
     void Update()
     {
-        if (move)
+        if (!isActive)
         {
             transform.position += Vector3.up * Time.deltaTime * speed;
         }
-        else if(!move && !extraLifeAdded)
+        else if(isActive && !extraLifeAdded)
         {
             extraLifeAdded = true;
             gameController.GainLife();

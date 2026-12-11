@@ -15,7 +15,7 @@ public class Shield : PowerUp
 
     void Update()
     {
-        if (move)
+        if (!isActive)
         {
             transform.position += Vector3.up * Time.deltaTime * speed;
         }
